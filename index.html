@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlumberSpace | Mindful Sleep & Nighttime Routine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Ambient background glow elements -->
+    <div class="ambient-glow glow-top"></div>
+    <div class="ambient-glow glow-bottom"></div>
+
+    <main class="app-container">
+
+        <!-- ================= 1. QUESTIONNAIRE VIEW (20 QUESTIONS) ================= -->
+        <section id="questionnaire-view" class="view active">
+            <header class="header">
+                <div class="moon-badge">🌙 SlumberSpace</div>
+                <h1>Welcome to Your Nighttime Reset</h1>
+                <p class="subtitle">Answer a few gentle questions to help us design a personalized, low-stress routine for college and daily life.</p>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <span class="progress-text" id="progress-text">Section 1 of 4: Sleep Patterns</span>
+            </header>
+
+            <form id="questionnaire-form" class="card">
+                
+                <!-- STEP 1: Sleep Patterns (Q1 - Q5) -->
+                <div class="form-step active" data-step="1">
+                    <h2 class="step-title">Part 1: Sleep Patterns & Goals</h2>
+                    
+                    <div class="form-group">
+                        <label for="q1" class="q-label">1. What time do you usually need to wake up?</label>
+                        <input type="time" id="q1" class="input-field" value="07:30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="q-label">2. How many hours of sleep are you aiming for?</label>
+                        <div class="pill-options">
+                            <label><input type="radio" name="q2" value="7"> <span>7 Hours</span></label>
+                            <label><input type="radio" name="q2" value="8" checked> <span>8 Hours</span></label>
+                            <label><input type="radio" name="q2" value="9"> <span>9 Hours</span></label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q3" class="q-label">3. What time do you typically end up falling asleep right now?</label>
+                        <input type="time" id="q3" class="input-field" value="01:30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q4" class="q-label">4. How long does it usually take you to fall asleep once in bed?</label>
+                        <select id="q4" class="input-field">
+                            <option value="quick">Under 15 minutes</option>
+                            <option value="moderate" selected>15 to 45 minutes</option>
+                            <option value="long">Over an hour (restless thoughts/scrolling)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q5" class="q-label">5. How rested do you feel when waking up for classes or work?</label>
+                        <select id="q5" class="input-field">
+                            <option value="exhausted">Always exhausted / hit snooze repeatedly</option>
+                            <option value="groggy">Groggy for the first hour</option>
+                            <option value="refreshed">Refreshed and ready</option>
+                        </select>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-primary next-step-btn">Next: Phone Habits &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Phone Habits & Night Triggers (Q6 - Q10) -->
+                <div class="form-step" data-step="2">
+                    <h2 class="step-title">Part 2: Phone Habits & Distractions</h2>
+
+                    <div class="form-group">
+                        <label for="q6" class="q-label">6. Why are you on your phone most during late night hours?</label>
+                        <select id="q6" class="input-field">
+                            <option value="scrolling">Endless social media feeds (TikTok, Instagram, YouTube)</option>
+                            <option value="racing">Decompressing / seeking quiet 'me-time' after a busy day</option>
+                            <option value="anxiety">Racing thoughts, stress, or worrying about school/life</option>
+                            <option value="texting">Chatting with friends or playing games</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q7" class="q-label">7. Where is your phone physically placed when you sleep?</label>
+                        <select id="q7" class="input-field">
+                            <option value="bed">On my mattress / right next to my pillow</option>
+                            <option value="nightstand">On a nightstand within arm's reach</option>
+                            <option value="across">Across the room or on a desk</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q8" class="q-label">8. Do you use your phone as your primary morning alarm?</label>
+                        <select id="q8" class="input-field">
+                            <option value="yes">Yes, it's my main alarm</option>
+                            <option value="no">No, I have a physical alarm clock</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q9" class="q-label">9. How often do late-night notifications or screen light wake you up?</label>
+                        <select id="q9" class="input-field">
+                            <option value="often">Frequently throughout the night</option>
+                            <option value="sometimes">Occasionally</option>
+                            <option value="rarely">Rarely / I use Do Not Disturb</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q10" class="q-label">10. When you lie down, how easy is it to put your phone away?</label>
+                        <select id="q10" class="input-field">
+                            <option value="hard">Very hard—I keep telling myself '5 more minutes'</option>
+                            <option value="medium">I can put it down if I have a distraction-free routine</option>
+                            <option value="easy">Easy, if I am truly exhausted</option>
+                        </select>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-secondary prev-step-btn">&larr; Back</button>
+                        <button type="button" class="btn btn-primary next-step-btn">Next: Commitments &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Daily Commitments & Class Schedule (Q11 - Q15) -->
+                <div class="form-step" data-step="3">
+                    <h2 class="step-title">Part 3: Daily Schedule & Commitments</h2>
+
+                    <div class="form-group">
+                        <label for="q11" class="q-label">11. What is your primary status right now?</label>
+                        <select id="q11" class="input-field">
+                            <option value="student">Full-time college / high school student</option>
+                            <option value="working-student">Student with a part-time job</option>
+                            <option value="working">Young professional / new graduate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q12" class="q-label">12. Do you have evening classes, late study sessions, or work shifts?</label>
+                        <select id="q12" class="input-field">
+                            <option value="yes">Yes, my evenings end late (after 8 PM)</option>
+                            <option value="no">No, my commitments finish by late afternoon</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q13" class="q-label">13. What time do you usually finish studying or working?</label>
+                        <input type="time" id="q13" class="input-field" value="21:00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q14" class="q-label">14. Do you struggle to mentally disconnect from school/work at night?</label>
+                        <select id="q14" class="input-field">
+                            <option value="always">Yes, constantly thinking about assignments or work</option>
+                            <option value="sometimes">Sometimes during midterm/exam weeks</option>
+                            <option value="rarely">No, I can disconnect easily</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q15" class="q-label">15. How much unstructured downtime do you get during the afternoon?</label>
+                        <select id="q15" class="input-field">
+                            <option value="little">Very little—my day is packed back-to-back</option>
+                            <option value="moderate">A couple of hours between commitments</option>
+                            <option value="plenty">Lots of unstructured free time</option>
+                        </select>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-secondary prev-step-btn">&larr; Back</button>
+                        <button type="button" class="btn btn-primary next-step-btn">Next: Diet & Lifestyle &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Diet, Caffeine & Evening Lifestyle (Q16 - Q20) -->
+                <div class="form-step" data-step="4">
+                    <h2 class="step-title">Part 4: Diet & Evening Habits</h2>
+
+                    <div class="form-group">
+                        <label for="q16" class="q-label">16. What time do you usually eat dinner?</label>
+                        <input type="time" id="q16" class="input-field" value="19:30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q17" class="q-label">17. How often do you consume caffeine (coffee, energy drinks, tea) after 3:00 PM?</label>
+                        <select id="q17" class="input-field">
+                            <option value="daily">Daily / late afternoon coffee or energy drink</option>
+                            <option value="sometimes">Occasionally during late study sessions</option>
+                            <option value="never">Never after 3:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q18" class="q-label">18. Do you eat heavy snacks or sugary foods right before bed?</label>
+                        <select id="q18" class="input-field">
+                            <option value="yes">Yes, late-night snacking is part of my habit</option>
+                            <option value="sometimes">Sometimes</option>
+                            <option value="no">Rarely or never</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q19" class="q-label">19. How much water do you drink throughout the day?</label>
+                        <select id="q19" class="input-field">
+                            <option value="low">Not enough (1-2 glasses)</option>
+                            <option value="medium">Moderate amount (3-5 glasses)</option>
+                            <option value="high">Well hydrated (6+ glasses)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="q20" class="q-label">20. What quiet non-screen activity sounds most relaxing to you?</label>
+                        <select id="q20" class="input-field">
+                            <option value="reading">Reading a physical book or audio book</option>
+                            <option value="music">Listening to soothing music or podcasts</option>
+                            <option value="journaling">Writing in a journal / brain-dumping tasks</option>
+                            <option value="stretching">Light stretching or gentle breathing exercises</option>
+                        </select>
+                    </div>
+
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-secondary prev-step-btn">&larr; Back</button>
+                        <button type="submit" class="btn btn-accent">Generate My Sleep Routine ✨</button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+
+        <!-- ================= 2. MINDFUL PACED LOADING VIEW ================= -->
+        <section id="loading-view" class="view">
+            <div class="loading-content">
+                <div class="breathing-orb"></div>
+                <h2>Curating Your Rest Sanctuary...</h2>
+                <p class="loading-subtitle">We are analyzing your sleep patterns, caffeine intake, and night triggers to construct a zero-friction wind-down schedule.</p>
+                <div class="loading-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 3. SCHEDULE DASHBOARD ================= -->
+        <section id="schedule-view" class="view">
+            
+            <!-- Customizable Banner Header -->
+            <div id="schedule-banner" class="schedule-banner banner-cozy">
+                <div class="banner-overlay">
+                    <span class="banner-tag">Customizable Routine</span>
+                    <h1 id="banner-title">My Evening Rest Sanctuary</h1>
+                    <p id="banner-sub">Tailored to help you disconnect, recharge, and wake up refreshed.</p>
+                </div>
+            </div>
+
+            <!-- Customization Controls Toolbar -->
+            <div class="card toolbar-card">
+                <h3>🎨 Personalize Your Dashboard</h3>
+                <div class="toolbar-grid">
+                    <div class="toolbar-item">
+                        <label>Banner Theme:</label>
+                        <select id="theme-banner-select" class="input-field input-sm">
+                            <option value="banner-cozy">🌌 Cozy Stars</option>
+                            <option value="banner-sunset">🌅 Sunset Glow</option>
+                            <option value="banner-forest">🌲 Forest Dusk</option>
+                            <option value="banner-minimal">🕯️ Warm Candlelight</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-item">
+                        <label>Color Accent:</label>
+                        <div class="color-palette">
+                            <button type="button" class="color-dot dot-amber active" data-color="amber" title="Amber Gold"></button>
+                            <button type="button" class="color-dot dot-lavender" data-color="lavender" title="Lavender Twilight"></button>
+                            <button type="button" class="color-dot dot-emerald" data-color="emerald" title="Emerald Mint"></button>
+                            <button type="button" class="color-dot dot-rose" data-color="rose" title="Rose Quartz"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="card metric-card">
+                    <span class="metric-icon">🌆</span>
+                    <div>
+                        <span class="metric-label">Wind-Down Start</span>
+                        <h3 id="display-wind-down">10:15 PM</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <span class="metric-icon">🛏️</span>
+                    <div>
+                        <span class="metric-label">Target Bedtime</span>
+                        <h3 id="display-bedtime">11:00 PM</h3>
+                    </div>
+                </div>
+
+                <div class="card metric-card">
+                    <span class="metric-icon">☀️</span>
+                    <div>
+                        <span class="metric-label">Target Wake Time</span>
+                        <h3 id="display-wake-time">07:30 AM</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Schedule Bulleted List -->
+            <div class="card routine-card">
+                <div class="routine-header">
+                    <h2>📋 Itemized Nighttime Schedule</h2>
+                    <p>Check off completed actions, edit bullet items, or customize emojis and times.</p>
+                </div>
+
+                <ul id="schedule-bullets" class="schedule-bullets">
+                    <!-- Injected via JavaScript -->
+                </ul>
+
+                <!-- Add New Step Form (Scale up schedule) -->
+                <form id="add-step-form" class="add-step-form">
+                    <select id="new-emoji-select" class="input-field input-emoji">
+                        <option value="🌙">🌙</option>
+                        <option value="📖">📖</option>
+                        <option value="🍵">🍵</option>
+                        <option value="🧘">🧘</option>
+                        <option value="🎵">🎵</option>
+                        <option value="📝">📝</option>
+                        <option value="🧼">🧼</option>
+                    </select>
+                    <input type="text" id="new-step-text" class="input-field" placeholder="Add custom action (e.g., Pack backpack for class)..." required>
+                    <button type="submit" class="btn btn-primary btn-sm">+ Add Step</button>
+                </form>
+            </div>
+
+            <!-- Class & Job Schedule Upload Section -->
+            <div class="card upload-card">
+                <h3>📚 Class & Work Schedule Integration</h3>
+                <p class="subtitle-sm">Upload or paste your course syllabus / work shifts to automatically align your study cutoffs and bedtime.</p>
+                
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-icon">📁</div>
+                    <p><strong>Drag & Drop Schedule File</strong> or <label for="schedule-file" class="upload-link">Browse Files</label></p>
+                    <input type="file" id="schedule-file" accept=".pdf,.png,.jpg,.txt,.csv" class="file-input-hidden">
+                    <span id="file-name-display" class="file-name-display">No file selected yet</span>
+                </div>
+            </div>
+
+            <!-- Action Bar & Start Wind-Down Button -->
+            <div class="dashboard-actions">
+                <button id="start-winddown-btn" class="btn btn-accent btn-lg">
+                    ✨ Press to Begin 5-Minute Wind-Down
+                </button>
+                <button id="retake-quiz-btn" class="btn btn-ghost">⚙️ Retake Questionnaire</button>
+            </div>
+
+        </section>
+
+
+        <!-- ================= 4. WIND-DOWN TIMER VIEW (5 MINUTES) ================= -->
+        <section id="winddown-view" class="view">
+            <div class="card timer-card">
+                <span class="timer-badge">Wind-Down Phase Active</span>
+                <h2>Settle In & Put Your Phone Down</h2>
+                <p class="subtitle">Take a deep breath. Use these 5 minutes to move your phone away and get into bed.</p>
+
+                <div class="timer-circle-container">
+                    <div class="timer-display" id="winddown-timer-display">05:00</div>
+                    <p class="timer-subtext">Device Hard-Lock begins when timer hits 00:00</p>
+                </div>
+
+                <div class="breathing-prompt">
+                    <p id="breathing-text">Inhale gently through your nose...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ================= 5. HARD-LOCKDOWN OVERLAY (FULL SCREEN LOCK) ================= -->
+    <div id="lockdown-overlay" class="lockdown-overlay">
+        <div class="lockdown-content">
+            <div class="lock-icon">🔒</div>
+            <h1>Device Locked for Sleep</h1>
+            <p class="lock-subtitle">SlumberSpace has activated nighttime rest mode. Access to this device is restricted until your wake-up time.</p>
+
+            <div class="white-noise-status">
+                <div class="sound-wave">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <span>🔊 Soothing White Noise is Playing...</span>
+            </div>
+
+            <div class="countdown-box">
+                <span class="countdown-label">Time Remaining Until Wake-Up Alarm:</span>
+                <div id="lockdown-countdown" class="lockdown-countdown">08:00:00</div>
+            </div>
+
+            <p class="lock-footnote">Rest peacefully. A gentle alarm chime will sound when your sleep cycle is complete.</p>
+        </div>
+    </div>
+
+
+    <!-- ================= 6. MORNING ALARM MODAL ================= -->
+    <div id="alarm-overlay" class="alarm-overlay">
+        <div class="alarm-content card">
+            <div class="alarm-sun">☀️</div>
+            <h1>Good Morning!</h1>
+            <p>Your scheduled sleep bedtime is over. Hope you feel refreshed!</p>
+            <button id="stop-alarm-btn" class="btn btn-primary btn-lg">Dismiss Alarm & Unlock</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
